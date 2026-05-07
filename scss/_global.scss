@@ -1,0 +1,133 @@
+html,
+body {
+	height: 100%;
+	background-color: #F9FAFF;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	font-size: 20px;
+	line-height: 150%;
+	@extend %Rubik-400;
+	color: $default; 
+}
+
+.main {
+	flex-grow: 1;
+}
+
+.container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 15px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	border: 0;
+	padding: 0;
+	white-space: nowrap;
+	clip-path: inset(100%);
+	clip: rect(0 0 0 0);
+	overflow: hidden;
+}
+
+.section {
+	padding-bottom: 120px;
+}
+
+.title {
+	@extend %Rubik-500;
+	font-size: 36px;
+	line-height: 130%;
+	color: $title;
+	text-align: center;
+}
+
+.btn {
+	padding: 12px 32px;
+	font-size: 18px;
+	line-height: 130%;
+	letter-spacing: 0.54px;
+	color: $btn;
+	border: none;
+	border-radius: 6px;
+	background-color: $accent;
+	cursor: pointer;
+}
+
+.breadcrumbs,
+.breadcrumbs-catalog-mobile,
+.breadcrumbs-product-mobile {
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	&__item {
+		position: relative;
+		padding-right: 17px;
+		height: 65px;
+		display: flex;
+		align-items: center;
+		font-size: 14px;
+		line-height: 120%;
+		letter-spacing: 0.03em;
+		color: #505050;
+
+		&::after {
+			position: absolute;
+			content: "";
+			width: 6px;
+			height: 10px;
+			right: 6px;
+			background-image: url(../images/icon/chevron.svg);
+		}
+
+		&:last-child {
+			padding: 0;
+			color: $accent;
+
+			&::after {
+				display: none;
+			}
+		}
+	}
+
+	&__link {
+		color: inherit;
+	}
+}
+
+.hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+
+
+@media(max-width:1000px) {
+	.section {
+		padding-bottom: 60px;
+	}
+}
+
+@media(max-width:700px) {
+	.section {
+		padding-bottom: 40px;
+	}
+}
+
+@media(max-width:480px) {
+	.title {
+		font-size: 24px;
+		line-height: 130%;
+	}
+}
